@@ -6,7 +6,7 @@
 # those that were not are dashed outlines. As in the thesis, topic series are built
 # only from the full data and by month (by week, or from MFA/Presidential
 # documents alone, too many periods have no document). The thesis's backward-dating
-# windows are struck out: they are not part of the rebuilt analysis. The thesis's
+# windows are omitted: they are not part of the rebuilt analysis. The thesis's
 # sentiment-polarity branch (counts of positive / negative documents) is dropped.
 #
 # Results (Figure 28 only), one cell per test; colour = which response is
@@ -165,11 +165,7 @@ build_tree <- function(with_results) {
   opt_text <- tibble(
     x = fam_x + FAM_W / 2, y = body_mid,
     label = c("Trade & finance  ·  Domestic periphery  ·  Taiwan\nMultilateral negotiations  ·  South China Sea\nGlobal health  ·  Russia",
-              "Forward dating: data after 1 January\nof each year, 2002 to 2020\n "))
-  struck <- "Backward dating"
-  strike_y <- body_mid[2] - 0.13
-  strike_w <- text_w(struck, OPT_SIZE)
-  strike <- tibble(x = fam_x[["time"]] + FAM_W / 2, y = strike_y, label = struck)
+              "Forward dating: data after 1 January\nof each year, 2002 to 2020"))
 
   # Edges
   card_bottom <- card_bodies$ymin[1]
@@ -287,9 +283,6 @@ build_tree <- function(with_results) {
               family = FONT, size = 2.4) +
     geom_text(data = opt_text, aes(x, y, label = label), family = FONT, size = OPT_SIZE,
               colour = "grey15", lineheight = 1.15) +
-    geom_text(data = strike, aes(x, y, label = label), family = FONT, size = OPT_SIZE, colour = OFF) +
-    annotate("segment", x = strike$x - strike_w / 2 - 0.02, xend = strike$x + strike_w / 2 + 0.02,
-             y = strike_y - 0.008, yend = strike_y - 0.008, colour = OFF, linewidth = 0.35) +
     geom_rect(data = draw_cells, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
                                      fill = OUTCOME_FILLS[outcome]), colour = NA) +
     geom_polygon(data = both_tri, aes(x, y, group = id, fill = fill), colour = NA) +

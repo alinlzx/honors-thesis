@@ -66,14 +66,8 @@ fmt_p <- function(p) {
 row_line <- function(cells) paste0(paste(cells, collapse = " & "), " \\\\")
 
 GRANGER_NOTE <- paste0(
-  "Wald test $p$-values of bivariate Granger causality tests with ", LAG_ORDER,
-  " lags of each series. ``US as response'' tests whether lagged Chinese sentiment improves the prediction of US sentiment ",
-  "beyond lagged US sentiment; ``China as response'' tests the reverse. ",
-  "Bold: $p < ", ALPHA, "$. Sentiment is the mean hybrid score (", SCORE_NOTE, ") of the documents in each period. ",
-  "Each pair of series is first tested for a unit root (augmented Dickey--Fuller, constant and trend, 5\\% level, full sample). ",
-  "If both series are stationary, the test is run in levels; if neither is, on first differences; ",
-  "if only one is, by the Toda--Yamamoto procedure (both series in levels with one additional, untested lag of each). ",
-  "All $p$-values are from $F$-tests.")
+  "This table shows $F$-test $p$-values of bivariate Granger causality tests with ", LAG_ORDER, " lags.")
+BOLD_NOTE <- paste0("Bold values indicate $p < ", ALPHA, "$.")
 METHOD_MARK <- c(levels = "", differences = "$^{a}$", toda_yamamoto = "$^{b}$")
 method_note <- function(methods) {
   used <- intersect(c("differences", "toda_yamamoto"), methods)
@@ -129,11 +123,9 @@ date_labels <- function(tab) {
 stopifnot(identical(tab13$start, tab14$start), identical(tab24$topic, tab25$topic))
 
 WEEK_NOTE <- paste(
-  "Each row uses the weeks after 1 January of the year shown; the MFA series begins in October 2002, so the first row covers the full overlap.",
-  "Weeks are seven-day bins counted from 1 January 2000; a week enters when both series have at least one document.",
-  "Full data: US, Presidential Library documents and a random sample of 2,000 Congressional documents;",
-  "China, MFA press conference answers and People's Daily articles.",
-  "MFA / Presidential: US, dated Presidential Library documents; China, dated MFA press conference answers.")
+  "``US as response'' tests whether lagged Chinese sentiment improves the prediction of US sentiment beyond lagged US sentiment,",
+  "and ``China as response'' tests the reverse.", BOLD_NOTE,
+  "Weeks are seven-day bins counted from 1 January 2000, and a week is included only when both series have at least one document.")
 time_methods <- c("Full data" = unique(tab14$method), "MFA / Presidential" = unique(tab13$method))
 TIME_METHOD_NOTE <- if (all(time_methods == "levels")) "Every weekly series is stationary, so all tests are in levels." else
   paste0("Tests: ", paste(names(time_methods), tolower(GRANGER_METHODS[time_methods]), sep = ", ", collapse = "; "), ".")
@@ -142,15 +134,14 @@ make_table("13_14_granger_time.tex",
            "tab:granger-time", "Data after", date_labels(tab14),
            list("Full data" = tab14, "MFA / Presidential" = tab13), "Weeks", paste(WEEK_NOTE, TIME_METHOD_NOTE))
 TOPIC_NOTE <- paste(
-  "Each series is the monthly mean score of the documents matching a topic's keywords (full US and Chinese data).",
-  "Months in which either country has no document on the topic are dropped before lagging; ``Months'' counts the months left.",
-  "The right panel uses only months after 1 January 2015.")
+  BOLD_NOTE,
+  "Each series uses the full US and Chinese data and is computed as the monthly mean score of documents containing a topic's keywords.",
+  "A month is included only when both series have at least one document.")
 make_table("24_25_granger_topics.tex", "Granger causality between US and Chinese sentiment, by topic",
            "tab:granger-topics", "Topic",
            paste0(gsub("&", "\\\\&", TOPIC_LABELS[tab24$topic]), METHOD_MARK[tab24$method]),
            list("All years" = tab24, "After 2015" = tab25), "Months",
-           paste(TOPIC_NOTE, "The test for each topic is chosen on all months and kept for the right panel.",
-                 method_note(tab24$method)))
+           paste(TOPIC_NOTE, method_note(tab24$method)))
 
 # ---- Standalone preview of all four tables ------------------------------------------------------
 TABLES <- c("13_14_granger_time.tex", "24_25_granger_topics.tex")

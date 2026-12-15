@@ -31,14 +31,11 @@ Approach 3 & 0.96 & 0.56 & 0.87 & 92.9 & 56 & 0.74 & 0.54 & 0.80 & 78.0 & 50 \\
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item \textit{Notes:} The hybrid score averages the SVM label, the random forest label and the standardized Bing Liu lexicon score.
-Approach 1 trains on positive and negative documents only; approach 2 adds a sample of 75 ambiguous documents;
-approach 3 trains separate positive-vs-not and negative-vs-not models and combines them.
-Panel A: the continuous hybrid score is cut into three classes at quantiles matching the share of each hand-coded class in the evaluation set;
-for approach 1, which has no ambiguous documents in its test split, held-out ambiguous documents are added to the evaluation set.
-Panel B: AUC treats each class in turn as the outcome and the hybrid score as the predictor, with the direction of the score chosen for each class (the pROC default);
-accuracy classifies hand-coded positive and negative documents by the sign of the hybrid score.
-$n$ is the number of evaluation documents.
+\item \textit{Notes:} The hybrid sentiment score averages the SVM label, the random forest label, and the standardized Bing Liu score.
+Panel A partitions the hybrid score into three classes at quantiles matching the share of each manually coded class in the test set.
+Panel B computes accuracy as the share of manually coded positive and negative test documents whose label matches the sign of the hybrid score;
+it computes AUC using each document class as the outcome and the hybrid score as the predictor.
+$n$ is the number of test documents.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

@@ -24,7 +24,7 @@ Russia & 0.379 & 0.352 & 147 & \textbf{0.045} & \textbf{0.027} & 69 \\
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item \textit{Notes:} Wald test $p$-values of bivariate Granger causality tests with 3 lags of each series. ``US as response'' tests whether lagged Chinese sentiment improves the prediction of US sentiment beyond lagged US sentiment; ``China as response'' tests the reverse. Bold: $p < 0.05$. Sentiment is the mean hybrid score (approach 2) of the documents in each period. Each pair of series is first tested for a unit root (augmented Dickey--Fuller, constant and trend, 5\% level, full sample). If both series are stationary, the test is run in levels; if neither is, on first differences; if only one is, by the Toda--Yamamoto procedure (both series in levels with one additional, untested lag of each). All $p$-values are from $F$-tests. Each series is the monthly mean score of the documents matching a topic's keywords (full US and Chinese data). Months in which either country has no document on the topic are dropped before lagging; ``Months'' counts the months left. The right panel uses only months after 1 January 2015. The test for each topic is chosen on all months and kept for the right panel. $^{a}$ First differences. $^{b}$ Toda--Yamamoto. Other rows: levels.
+\item \textit{Notes:} This table shows $F$-test $p$-values of bivariate Granger causality tests with 3 lags. Bold values indicate $p < 0.05$. Each series uses the full US and Chinese data and is computed as the monthly mean score of documents containing a topic's keywords. A month is included only when both series have at least one document. $^{a}$ First differences. $^{b}$ Toda--Yamamoto. Other rows: levels.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

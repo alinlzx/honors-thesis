@@ -47,7 +47,7 @@
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\floatpagefraction}{0.9}
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
@@ -95,29 +95,27 @@
 
 \begin{abstract}
 \noindent
-Rising tensions between the US and China threaten to crowd out constructive bilateral dialogue. This paper explores the patterns of interaction between US and Chinese foreign policy discourse amid this trend. Specifically, it uses data-driven methods to test whether Chinese political discourse about the US follows US rhetoric about China---and vice versa---between 2002 and 2021.
+Rising tensions between the US and China threaten to crowd out constructive bilateral dialogue. This paper explores the interaction between US and Chinese foreign policy discourse amid this trend. Specifically, it uses data-driven methods to test whether Chinese political discourse about the US follows US rhetoric about China---and vice versa---between 2002 and 2021.
 
-I pair Chinese Ministry of Foreign Affairs press conference transcripts and \emph{People's Daily} publications with over 35,000 US documents mentioning China from the Presidential Library and Congressional databases. Lexicon-based and supervised machine learning models classify the sentiment of these texts. I then construct time series of locally averaged sentiment and apply Granger causality tests to determine whether one country's discourse predicts its counterpart's. 
+I pair 8,480 Chinese documents from Ministry of Foreign Affairs press conferences and \emph{People's Daily} articles with 6,760 US documents from the Presidential Library and Congressional databases. Lexicon-based and supervised machine learning models classify the sentiment of these texts. I then construct time series of locally averaged sentiment and apply Granger causality tests to determine whether one country's discourse predicts its counterpart's.
 
-I find consistent evidence of unidirectional Granger causality with US data as the response: the US's tone tends to trail China's. This paper offers a way to quantify changes in foreign policy posture over two decades, and it underscores the need to analyze foreign policy rhetoric as both actions and reactions in an interactive exchange. 
+I find consistent evidence of unidirectional Granger causality with US data as response, suggesting that shifts in the US's rhetorical tone tend to trail shifts in China's tone. However, this evidence need not be causal, since Granger ``causality'' only tests for lagged time series correlation and can be sensitive to mismatched signal-to-noise ratio between two series. This paper offers a way to quantify changes in foreign policy posture over two decades, and it underscores the need to analyze foreign policy rhetoric as a sequence of actions and reactions in an interactive exchange.
 \end{abstract}
 
 % =====================================================================
 \section{US-China Relations at a Crossroads}
 \label{sec:intro}
 
-At the first high-level US-China meeting of the Biden administration, the two sides' top diplomats traded fighting words. The delegations convened in Anchorage, Alaska, eyeing a recalibration of bilateral ties after the rhetorical sparring and tariff wars of the Trump years. However, the US side opened the dialogue by raising the highly sensitive topics of Xinjiang, Hong Kong, Taiwan, cyberattacks, and economic coercion. In response, the Chinese side delivered a 16-minute tirade against US ``condescension,'' far exceeding the agreed two-minute limit for opening statements \autocite{lee2021}.<cite this: Thomas Wright, “The US and China Finally Get Real with Each Other,” Brookings (blog), March 22, 2021>
+At the first high-level US-China meeting of the Biden administration, the two sides' top diplomats traded fighting words. The delegations convened in Anchorage, Alaska, eyeing a recalibration of bilateral ties after the rhetorical sparring and tariff wars of the Trump years. However, the US side opened the dialogue by raising the highly sensitive topics of Xinjiang, Hong Kong, Taiwan, cyberattacks, and economic coercion. In response, the Chinese side delivered a 16-minute tirade against US ``condescension,'' far exceeding the agreed two-minute limit for opening statements \autocite{lee2021}.
 
 This exchange demonstrates that rhetorical posture is a salient feature of diplomatic ties, reflecting the ``chilliness'' and ``warmth'' of bilateral perceptions. In fact, it may be possible to infer one state's changing perceptions of another from shifts in its rhetorical sentiment. Moreover, diplomatic discourse does not occur in a vacuum. It is a tit-for-tat interaction in which each piece of rhetoric can act as both a stimulus and a response. Beyond reflecting underlying perceptions, discourse can also constitute and legitimize ``new regimes of truth'' \autocite{milliken1999}. According to \textcite{semenov2021}, for instance, Chinese policymakers pay close attention to their ``discourse power'' (话语权), their ability to promulgate narratives and shape international agendas through words. The central role of official discourse in contemporary great power politics motivates two questions: whether the US or China sets the tone in bilateral relations, and whether a shift in tone instigated by one party elicits a response from the other.
 
-\textcite{wang2014} and \textcite{sullivan2023} show that features of Chinese political discourse, like the ``harmonious society'' mantra or the ``Wolf Warrior'' ethos, animate the Hu- and Xi-era foreign policy agenda. \textcite{mokry2024} quantifies the similarities and divergences among Chinese foreign policy actors' discourse. \textcite{goldstein1990} treat great-power relations as iterated play; using vector autoregressions and Granger causality tests on foreign policy event data, they show that reciprocity shaped the trilateral dynamics among the US, the USSR, and China.
+\textcite{wang2014} and \textcite{sullivan2023} show that features of Chinese political discourse, like the ``harmonious world'' mantra or the ``Wolf Warrior'' ethos, animate the Hu- and Xi-era foreign policy agenda. \textcite{mokry2024} quantifies the similarities and divergences among Chinese foreign policy actors' discourse. \textcite{goldstein1990} treat great-power relations as iterated play; using vector autoregressions and Granger causality tests on foreign policy event data, they show that reciprocity shaped the trilateral dynamics among the US, the USSR, and China.
 
 However, few studies systematically examine both how the posture of US and Chinese foreign policy discourse shifts over long periods and whether the two countries' rhetoric interacts.\footnote{Some studies do examine discursive interactions within particular time periods or issue areas; see, e.g., \textcite[295]{jaworsky2021}.} This paper traces how Chinese rhetorical posture towards the US has evolved over time, and vice versa. It also asks whether one party tends to set the rhetorical tone, and whether the other follows suit.
 
-Specifically, I gather Chinese Ministry of Foreign Affairs (MFA) press conference transcripts, \emph{People's Daily} publications, and speeches, briefings, and memos published in US Presidential or Congressional databases. I then apply lexicon-based and supervised machine learning sentiment analysis to Chinese documents mentioning the US and US documents mentioning China. I average these sentiments into time series of each country's rhetorical posture towards its counterpart over nearly two decades, and use Granger causality tests to analyze whether one series predicts the other.
-
-Consistent with assessments from pundits and scholars alike that bilateral fault lines have widened in recent years, I find that each country's sentiment towards its counterpart turns noticeably more negative in the late 2010s. \Cref{fig:event-map} aligns key events in US-China diplomacy with my sentiment time series. It shows China's sharp turn towards rhetorical negativity in 2018, coinciding with the onset of the trade war during the first Trump administration, and a similar shift in US rhetoric around the start of the COVID-19 pandemic.
-
+% Figure 1 sits one paragraph above its first citation so it can float to the top of
+% the next page; placed later, it is deferred and placeins flushes it onto a page of its own.
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{29_event_map.pdf}
@@ -125,9 +123,13 @@ Consistent with assessments from pundits and scholars alike that bilateral fault
   \label{fig:event-map}
 \end{figure}
 
-While the Anchorage summit illustrated China reacting to stern words from US leaders, I find that over the past two decades, the Chinese sentiment time series generally ``Granger causes'' the US time series (although Granger causality indicates lagged correlation, not causation). This unidirectional Granger causality persists across multiple lag orders and time frames. In other words, Chinese diplomatic rhetoric tends to set the tone, and US rhetoric tends to follow it. However, this pattern does not consistently hold for rhetoric on specific issues in the bilateral relationship, such as multilateral cooperation, Taiwan, and China's domestic periphery; trade is the main exception. I then propose two lenses through which to interpret these results. Rhetoric may be a noisy medium that reflects ``true'' bilateral perceptions. Alternatively, it may be less a window into underlying perceptions than a performative arena where leaders and bureaucrats demonstrate resolve to domestic audiences.
+Specifically, I gather Chinese Ministry of Foreign Affairs (MFA) press conference transcripts, \emph{People's Daily} publications, and speeches, briefings, and memos published in US Presidential or Congressional databases. I then apply lexicon-based and supervised machine learning sentiment analysis to Chinese documents mentioning the US and US documents mentioning China. I average these sentiments into time series of each country's rhetorical posture towards its counterpart over nearly two decades, and use Granger causality tests to analyze whether one series predicts the other.
 
-This paper contributes to the literature in two ways. First, it offers a ``proof of concept'' that text-as-data methods can capture a country's latent posture towards its peers over time. Second, it offers correlational evidence that US and Chinese official discourse about each other is shaped in a (potentially unequal) exchange, in which China sets the tone of foreign policy rhetoric and the US reacts to it.
+Consistent with assessments from pundits and scholars alike that bilateral fault lines have widened in recent years, I find that each country's sentiment towards its counterpart turns noticeably more negative in the late 2010s. \Cref{fig:event-map} aligns key events in US-China diplomacy with my sentiment time series. It shows China's sharp turn towards rhetorical negativity in 2018, coinciding with the onset of the trade war during the first Trump administration, and a similar shift in US rhetoric around the start of the COVID-19 pandemic.
+
+While the Anchorage summit illustrated China reacting to stern words from US leaders, I find that over the past two decades, lagged Chinese sentiment improves forecasts of US sentiment more consistently than the reverse. This predictive asymmetry persists across multiple lag orders and time frames. It is consistent with Chinese diplomatic rhetoric tending to lead shifts in US rhetoric, but it does not establish that China's rhetoric causes those shifts. Moreover, the pattern does not consistently hold for rhetoric on specific issues in the bilateral relationship, such as multilateral cooperation, Taiwan, and China's domestic periphery; trade is the main exception. I then propose two lenses through which to interpret these results. Rhetoric may be a noisy medium that reflects ``true'' bilateral perceptions. Alternatively, it may be less a window into underlying perceptions than a performative arena where leaders and bureaucrats demonstrate resolve to domestic audiences.
+
+This paper contributes to the literature in two ways. First, it offers a ``proof of concept'' that text-as-data methods can capture a country's latent posture towards its peers over time. Second, it offers correlational evidence that US and Chinese official discourse about each other is shaped through a potentially unequal exchange.
 
 % =====================================================================
 \section{Data}
@@ -137,9 +139,8 @@ This paper contributes to the literature in two ways. First, it offers a ``proof
 
 \subsubsection*{Chinese Data}
 
-Data on Chinese foreign policy discourse came ready-made. Mochtak and Turcsanyi's Chinese Ministry of Foreign Affairs Press Conferences Corpus contains roughly 23,000 question-answer dyads from October 2002 to December 2021, extracted from press conference transcripts published on the MFA's English website \autocite{mochtak2022data}.
-
-English-language \emph{People's Daily} articles, provided by Fisher and Klein through the FOCUSdata project, supplemented the MFA corpus. The \emph{People's Daily} corpus contains 190,000 articles from May 2007 to December 2020 \autocite{fisher2022data}.\footnote{For more details on how the FOCUSdata project collected its datasets, and how it conducted preliminary sentiment analysis, see \textcite{fisher2022focus}.}
+Data on Chinese foreign policy discourse came ready-made. Mochtak and Turcsanyi's Chinese Ministry of Foreign Affairs Press Conferences Corpus contains roughly 23,000 question-answer dyads from October 2002 to December 2021, extracted from press conference transcripts published on the MFA's English website.\footnote{The corpus is distributed through Harvard Dataverse (\href{https://doi.org/10.7910/DVN/BAKGET}{doi:10.7910/DVN/BAKGET}).}
+English-language \emph{People's Daily} articles, provided by Fisher and Klein through the FOCUSdata project, supplemented the MFA corpus. The \emph{People's Daily} corpus contains 190,000 articles from May 2007 to December 2020.\footnote{The corpus is distributed through Harvard Dataverse (\href{https://doi.org/10.7910/DVN/HWNN7S}{doi:10.7910/DVN/HWNN7S}). For more details on how the FOCUSdata project collected its datasets, and how it conducted preliminary sentiment analysis, see \textcite{fisher2022focus}.}
 
 \subsubsection*{US Data}
 
@@ -147,7 +148,7 @@ Pre-existing datasets that trace US foreign policy rhetoric are scant, if they e
 
 % PORT: "HeinOnline's Congressional compiled another dataset" -> added the missing
 % "Documents database and".
-Using a custom scraper built on Selenium ChromeDriver, I compiled all documents that included the named entities ``China,'' ``Chinese,'' ``CCP,'' and ``PRC'' within HeinOnline's Presidential Libraries since 2000 \autocite{heinPresidential}. The dataset pooled roughly 4,800 entries from the Daily Compilation of Presidential Documents and the Public Papers of five administrations, almost all of them transcripts of the President's public statements. A similar scraper searched HeinOnline's Congressional Documents database and compiled another dataset totaling nearly 30,300 documents, drawn primarily from Congressional Research Service (CRS) reports and roughly fourteen volumes of the \emph{Congressional Record}, which documents daily proceedings on the Senate and House floors \autocite{heinCongress}.
+Using a custom scraper built with Selenium ChromeDriver, I compiled all documents that included the named entities ``China,'' ``Chinese,'' ``CCP,'' and ``PRC'' within HeinOnline's Presidential Libraries since 2000. The dataset pooled roughly 4,800 entries from the Daily Compilation of Presidential Documents and the Public Papers of five administrations, almost all of them transcripts of the President's public statements. A similar scraper searched HeinOnline's Congressional Documents database and compiled another dataset totaling nearly 30,300 documents, drawn primarily from Congressional Research Service (CRS) reports and roughly fourteen volumes of the \emph{Congressional Record}, which documents daily proceedings on the Senate and House floors.\footnote{Both are subscription collections on HeinOnline, titled U.S. Presidential Library and U.S. Congressional Documents. I scraped them in January and February 2023.}
 
 % PORT: this heading read "Data Collection" (a duplicate) in the .docx; the full
 % thesis calls this subsection "Data Cleaning".
@@ -156,9 +157,7 @@ Using a custom scraper built on Selenium ChromeDriver, I compiled all documents 
 \subsubsection*{Chinese Data}
 
 I first extracted every entry in the MFA and \emph{People's Daily} datasets that directly mentioned the United States (or ``US'' or ``U.S.'').
-
-The MFA is much closer to China's foreign policy-making process than \emph{People's Daily} and thus more authoritatively represents Beijing's posture towards the US. I therefore kept every relevant MFA document and supplemented them with a random sample of approximately 2,500 \emph{People's Daily} articles.
-
+The MFA is much closer to China's foreign policy-making process than \emph{People's Daily} and thus more authoritatively represents Beijing's posture towards the US. I therefore kept every relevant MFA document and supplemented this set with a random sample of approximately 2,500 \emph{People's Daily} articles.
 \Cref{fig:china-doc-freq} shows the number of documents mentioning the US in the MFA and \emph{People's Daily} corpora over time, after cleaning and sampling.
 
 \begin{figure}[!htbp]
@@ -170,7 +169,7 @@ The MFA is much closer to China's foreign policy-making process than \emph{Peopl
 
 \subsubsection*{US Data}
 
-Because the White House holds the reins of foreign policy while Congress often acts as a rowdy passenger, I weighted the US sample the same way: the combined dataset keeps every dated Presidential entry and supplements them with a random sample of 2,000 Congressional documents. \Cref{fig:us-doc-freq} traces the frequency of US documents over time by source archive.
+Because the White House holds the reins of foreign policy while Congress often acts as a rowdy passenger, I constructed the US sample the same way: the combined dataset keeps every dated Presidential entry and supplements this set with a random sample of 2,000 Congressional documents. \Cref{fig:us-doc-freq} traces the frequency of US documents over time by source archive.
 
 \begin{figure}[!htbp]
   \centering
@@ -214,13 +213,12 @@ Because $\bar y_{c,t}$ also moves with the document composition term in \cref{eq
   \tilde y_{c,t} = \bar y_{c,t} - \sum_k w_{k,t}\hat\alpha_k .
 \end{align}
 However, two considerations moderate the usefulness of $\tilde y_{c,t}$. First, speaker or source effects are poorly identified when most or all documents in $t$ are issued by the same speaker or source. Second, these effects may be endogenous to posture. A more hawkish Chinese posture towards the US, for instance, can manifest as more frequent podium appearances of ``Wolf Warrior'' spokespeople like Zhao Lijian. 
-
 Subtracting the document composition term does not substantially move average sentiment, except in the Chinese series before \emph{People's Daily} documents enter the sample in mid-2007 (\cref{fig:speaker-fe}). The Granger results are robust to either construction; for simplicity, I present results using $\bar y_{c,t}$.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{../../robustness/output/speaker_fe_series.pdf}
-  \caption[Chinese and US sentiments net of speaker effects]{Chinese and US sentiments net of speaker effects. Solid: observed monthly mean sentiment $\bar y_{c,t}$; dashed: adjusted series $\tilde y_{c,t}$, with speaker effects $\hat\alpha_k$ (MFA spokesperson, \emph{People's Daily}, Presidential Library archive, Congressional Record section or CRS) estimated jointly with month fixed effects, so that each $\hat\alpha_k$ is identified only from speakers active in the same month. Full country series, approach 2 scores; curves are LOESS fits (span 0.15).}
+  \caption[Chinese and US sentiments net of speaker effects]{Chinese and US sentiments net of speaker effects. Solid curves show observed sentiment; dashed curves show sentiment net of speaker effects. Speaker effects are estimated jointly with month fixed effects and distinguish among the following sources of documents: \emph{People's Daily}; the Public Papers of the Presidents, the Daily Compilation of Presidential Documents, and other Presidential Library documents; the Senate, House, Extensions of Remarks, Daily Digest, and other sections of the \emph{Congressional Record}; and CRS reports and other Congressional documents. They further distinguish among the spokespeople associated with each MFA document. Curves are LOESS fits (span 0.15).}
   \label{fig:speaker-fe}
 \end{figure}
 
@@ -228,9 +226,7 @@ Subtracting the document composition term does not substantially move average se
 \label{sec:refine}
 
 Given the thematic diversity and volatility of US and Chinese foreign policy discourse, it would be reductive to crowd all of the text into just two time series. I therefore break the central research question into two more manageable components.
-
 First, I zoom in on narrower time frames within broader sentiment trends by making temporal cuts to the data and scanning for local---rather than global---lagged correlations.
-
 Second, I examine how the interaction between US and Chinese discourse varies by issue area. Do particular topics prompt the US or China to take the rhetorical reins and set sentiment trends, while in other topics the former trend-setter becomes the follower? This entails partitioning the datasets by topic.
 
 \subsection{Sentiment Analysis}
@@ -239,9 +235,9 @@ A growing number of studies apply sentiment analysis to US-China relations. \Tex
 
 These studies, however, rely overwhelmingly on lexicon-based methods, which assign sentiment polarity by comparing a text's features to a pre-existing valence dictionary. These methods are ``economical'': they deliver satisfactory results at minimal computational cost. But general-purpose dictionaries may not adapt well to specialized vocabulary, such as diplomatic talking points and domain-specific jargon.
 
-I therefore opt for a ``hybrid'' approach that pairs the Bing Liu lexicon with supervised machine learning. This entails manually coding a random sample of 1,200 texts (600 from each country) into three classes (``positive,'' ``negative,'' or ``ambiguous''), transforming the documents into term-document matrices (TDMs) weighted by TF-IDF, and then training classifiers on the TDMs under a stratified train-test split. The trained classifiers then score the full corpora. Supervised learning tailors the classifier to specialized foreign policy vocabulary that traditional valence lexicons may handle poorly.\footnote{For a comparison of the pros and cons of lexicon-based and learning methods, see \textcite{kolchyna2015} and \textcite[444--45]{verma2018}.} I implemented four supervised learning models---random forest, decision tree, Naive Bayes, and support vector machine (SVM)---of which the SVM and random forest performed best. The final hybrid score is an ensemble average of the SVM label, the random forest label, and the standardized Bing Liu lexicon score.\footnote{For the viability of hybrid models, see \textcite{dandrea2015}.}
+I therefore opt for a ``hybrid'' approach that pairs the Bing Liu lexicon with supervised machine learning. This entails manually coding a random sample of 1,200 texts (600 from each country) into three classes (``positive,'' ``negative,'' or ``ambiguous''), transforming the documents into term-document matrices (TDMs) weighted by TF-IDF, and then training classifiers on the TDMs under a stratified train-test split. The trained classifiers then score the full corpora. Supervised learning tailors the classifier to specialized foreign policy vocabulary that traditional valence lexicons may handle poorly.\footnote{For a comparison of the pros and cons of lexicon-based and learning methods, see \textcite{kolchyna2015} and \textcite[444--45]{verma2018}.} I implemented four supervised learning models---random forest, decision tree, naive Bayes, and support vector machine (SVM)---of which the SVM and random forest performed best. The final hybrid score is an ensemble average of the SVM label, the random forest label, and the standardized Bing Liu lexicon score.\footnote{For the viability of hybrid models, see \textcite{dandrea2015}.}
 
-Documents with ambiguous sentiment are the hardest to classify. I compare three training approaches to see which handles them best. The first approach performed an 80-20 train-test split on only the positive and negative documents in the manually coded sample. The second approach included all three sentiment categories (adding a random sample of 75 ambiguous documents). The third approach recoded the three-category sentiment label as two binary indicators, $\mathbf{1}\{d \text{ is positive}\}$ and $\mathbf{1}\{d \text{ is negative}\}$, and trained a separate model on each.
+Documents with ambiguous sentiment are the hardest to classify. I compare three training approaches to see which handles them best. The first approach performs an 80-20 train-test split on only the positive and negative documents in the manually coded sample. The second approach includes all three sentiment categories (adding a random sample of 75 ambiguous documents). The third approach recodes the three-category sentiment label as two binary indicators, $\mathbf{1}\{d \text{ is positive}\}$ and $\mathbf{1}\{d \text{ is negative}\}$, and trains a separate model on each.
 
 \subsection{Granger Causality}
 
@@ -265,9 +261,7 @@ To capture lagged correlation in both directions, I also flip the variables and 
 \subsubsection*{Applying the Test to Different Cuts of Data}
 
 Because global time series can be reductive (\cref{sec:refine}), I also apply time and topic filters to the data before running Granger tests.
-
 To narrow the time frame, I make two types of ``cut'': a ``backward-dating'' cut, which keeps the weekly or monthly data before a date $D$, and a ``forward-dating'' cut, which keeps the data after $D$. $D$ ranges over the start of every year from 2002 (the start of the Chinese time series) to 2020.
-
 For thematic---rather than temporal---granularity, I also run Granger tests on the major topics that dominate US-China foreign policy discourse. \Cref{tab:topic-keywords} lists each topic and the hand-picked keywords used to identify it.
 
 \input{tables/topic_keywords.tex}
@@ -287,12 +281,12 @@ To choose the lag order $p$, I compare information criteria such as the AIC (Aka
 \subsection{Sentiment Analysis}
 
 The hybrid model classifies positive and negative texts well; ambiguous texts, unsurprisingly, are harder.
-
 \Cref{fig:china-roc,fig:us-roc} report the performance of all three sentiment classification approaches on the Chinese and US datasets. Approach 2 (training the models once on all three sentiment classes) performed best on the US data, while approaches 1 and 3 did somewhat better on the Chinese data; approach 2 is the only one that performs well on both. \Cref{tab:sentiment-stats} reports detailed classification results. Subsequent time series analyses use scores from approach 2; the Granger results are robust to the other two approaches.
 
 \input{../../figures/output/06_sentiment_stats.tex}
 
 Under approach 2, the classification of positive- and negative-sentiment Chinese texts mentioning the US yields AUCs of at least 0.88, although for texts with ambiguous sentiment the AUC drops to 0.49, no better than chance. \Cref{fig:china-roc} plots the corresponding ROC curves.
+For US texts mentioning China, the classifier also achieves AUCs of at least 0.88 for positive and negative sentiment, compared to 0.62 for ambiguous sentiment (\cref{fig:us-roc}).
 
 \begin{figure}[!htbp]
   \centering
@@ -300,8 +294,6 @@ Under approach 2, the classification of positive- and negative-sentiment Chinese
   \caption{ROC curves for sentiment classification of Chinese texts}
   \label{fig:china-roc}
 \end{figure}
-
-For US texts mentioning China, the classifier also achieves AUCs of at least 0.88 for positive and negative sentiment, compared to 0.62 for ambiguous sentiment (\cref{fig:us-roc}).
 
 \begin{figure}[!htbp]
   \centering
@@ -311,6 +303,7 @@ For US texts mentioning China, the classifier also achieves AUCs of at least 0.8
 \end{figure}
 
 \Cref{fig:sent-source} applies the classifier to the full corpora and plots a separate LOESS-smoothed time series for each of the four datasets (MFA, \emph{People's Daily}, Presidential Library, and Congress).
+Merging the datasets by country yields aggregate Chinese and US time series. To retain both local fluctuations and long-term trends, \cref{fig:sent-country} smooths each series with two LOESS spans.
 
 \begin{figure}[!htbp]
   \centering
@@ -319,18 +312,15 @@ For US texts mentioning China, the classifier also achieves AUCs of at least 0.8
   \label{fig:sent-source}
 \end{figure}
 
-Merging the datasets by country yields aggregate Chinese and US time series. To retain both local fluctuations and long-term trends, \cref{fig:sent-country} smooths each series with two LOESS spans.
-
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{10_sentiment_by_country.pdf}
   \caption{Chinese and US sentiments over time}
   \label{fig:sent-country}
 \end{figure}
-
 \Cref{fig:sent-source,fig:sent-country} yield several insights. First, sentiment is unusually volatile during roughly the Trump presidency, particularly in the Chinese series. Evan Medeiros terms this phenomenon the ``Trump bump.'' Early in the Trump presidency, Beijing softened its rhetoric in hopes of wooing a new administration that had vowed to dismantle the Washington foreign policy establishment. This ostensible reconciliation culminated in Trump's state visit to Beijing in November 2017. Yet bilateral cordiality collapsed with the onset of a trade war. These events shaped the contours of the time series illustrated in \cref{fig:event-map}.
 
-Second, before Chinese sentiments plunged in 2018, Beijing's rhetoric towards Washington was nearly always more positive than Washington's towards Beijing.\footnote{Da Wei also identifies 2018 as the ``watershed year'' in the US-China competition \autocite[21]{da2019}.} Third, members of Congress have voiced steady pessimism about China. And compared to the relative optimism of the MFA press corpus (at least until 2018), \emph{People's Daily} coverage of the US is noticeably more negative.
+Second, before Chinese sentiment plunged in 2018, Beijing's rhetoric towards Washington was nearly always more positive than Washington's towards Beijing.\footnote{Da Wei also identifies 2018 as the ``watershed year'' in the US-China competition \autocite[21]{da2019}.} Third, members of Congress have voiced steady pessimism about China. Compared with the relative optimism of the MFA press corpus (at least until 2018), \emph{People's Daily} coverage of the US is noticeably more negative.
 
 \subsection{Granger Causality with Time Filter}
 
@@ -341,7 +331,6 @@ When sentiments from the Chinese and US corpora are aggregated by week and cut f
 Because the MFA and the White House sit closest to the foreign policy-making apparatus in Beijing and Washington, their sentiments may be both more directly comparable and more representative of how core decision-makers perceive each other. I therefore run another set of Granger tests on these two corpora alone. The right panel of \cref{tab:granger-time} reports the results.
 
 \Cref{tab:granger-time} shows that for most time periods, the tests exhibit unidirectional Granger causality: Chinese sentiment forecasts US sentiment, but \emph{not} vice versa. In the MFA and Presidential Library series, this holds for every start date from 2002 through 2018: the sentiment of White House discourse about China tracks the lagged tone of MFA rhetoric towards the US. This result largely persists when sentiments are grouped by month instead of by week (\cref{fig:granger-tree-findings}).
-
 Granger tests on backward-dating cuts, by contrast, are rarely significant, suggesting that the predictive relationship between US and Chinese sentiment is concentrated in more recent years.
 
 \subsection{Granger Causality with Topic Filters}
@@ -349,8 +338,7 @@ Granger tests on backward-dating cuts, by contrast, are rarely significant, sugg
 \subsubsection*{Exploring Time Series by Topic}
 
 Beyond temporal cuts, I also examine how sentiment trends on specific topics correlate with one another.
-
-Applying the keyword filters in \cref{tab:topic-keywords} shows how the salience of each issue area changes over time. \Cref{fig:topic-counts} plots how often references to trade, the Chinese domestic periphery, multilateral negotiations, Taiwan, global health, the South China Sea, and Russia surface in US documents (top panel) and in Chinese discourse vis-à-vis the US (bottom panel) over time. Each topic is a band in a stacked area plot, smoothed by LOESS.\footnote{Many documents mention two or more topics. These are counted once per topic in the area chart, although this does not affect the subsequent analysis. Topics within the figure are ordered as in \cref{tab:topic-keywords}, not by their relative salience.}
+Applying the keyword filters in \cref{tab:topic-keywords} shows how the salience of each issue area changed over time. \Cref{fig:topic-counts} plots how often references to trade, the Chinese domestic periphery, multilateral negotiations, Taiwan, global health, the South China Sea, and Russia surfaced in US documents (top panel) and in Chinese discourse vis-à-vis the US (bottom panel). Each topic is a band in a stacked area plot, smoothed by LOESS.\footnote{Many documents mention two or more topics. These are counted once per topic in the area chart, although this does not affect the subsequent analysis. Topics within the figure are ordered as in \cref{tab:topic-keywords}, not by their relative salience.}
 
 \begin{figure}[!htbp]
   \centering
@@ -361,7 +349,8 @@ Applying the keyword filters in \cref{tab:topic-keywords} shows how the salience
 
 Two takeaways stand out. First, trade and finance has been the most frequent topic in government discourse on US-China relations for most of the past two decades. US mentions of trade spike around 2000 and again between roughly 2018 and 2020. Both spikes make intuitive sense: the former coincides with the debate over China's accession to the World Trade Organization (and Congress's 2000 vote to grant China permanent normal trade relations), whereas the latter signals the onset of the trade war that broke out in early 2018.\footnote{For informative overviews and chronologies of the US-China relationship, particularly with regard to trade, see \textcite{brown2018} and \textcite{wang2019}.} The Chinese data do not extend back to WTO entry, but they show a similar jump beginning in 2017 and intensifying from 2018.
 
-Second, the bottom panel of \cref{fig:topic-counts} shows that domestic periphery controversies---perhaps the most sensitive issue for Chinese policymakers---moved into the rhetorical spotlight in late 2018. This burst could reflect factors ranging from the pro-democracy movement in Hong Kong to the atrocities in Xinjiang. The rising share of Chinese documents on the domestic periphery coincides with a pronounced decline in Chinese sentiment towards the US (\cref{fig:china-periphery}).\footnote{For a clear explanation of China's sensitivity around issues related to territorial integrity, see \textcite[193--200]{nathan2015}.}
+Second, the bottom panel of \cref{fig:topic-counts} shows that domestic periphery controversies---perhaps the most sensitive issue for Chinese policymakers---moved into the rhetorical spotlight in late 2018. This burst could reflect developments including the pro-democracy movement in Hong Kong and the atrocities in Xinjiang. The rising share of Chinese documents on the domestic periphery coincides with a pronounced decline in Chinese sentiment towards the US (\cref{fig:china-periphery}).\footnote{For a clear explanation of China's sensitivity around issues related to territorial integrity, see \textcite[193--200]{nathan2015}.}
+\Cref{fig:topic-sent} disaggregates the tone of US and Chinese discourse by topic, plotting both countries' sentiment series together in each topic's panel. In most topics, Chinese sentiment sits above US sentiment for much of the period before converging towards it in the late 2010s.
 
 \begin{figure}[!htbp]
   \centering
@@ -369,8 +358,6 @@ Second, the bottom panel of \cref{fig:topic-counts} shows that domestic peripher
   \caption[Domestic periphery mentions and sentiment, China data]{Domestic periphery mentions and sentiment, China data. Top: monthly share of Chinese documents mentioning the domestic periphery; bottom: hybrid sentiment scores of all Chinese documents. Curves are LOESS fits.}
   \label{fig:china-periphery}
 \end{figure}
-
-\Cref{fig:topic-sent} disaggregates the tone of US and Chinese discourse by topic, plotting both countries' sentiment series together in each topic's panel. In most topics, Chinese sentiment sits above US sentiment for much of the period before converging towards it in the late 2010s.
 
 \begin{figure}[!htbp]
   \centering
@@ -385,14 +372,15 @@ I then run Granger tests on each topic's pair of time series (\cref{tab:granger-
 
 \input{../../figures/output/24_25_granger_topics.tex}
 
+\FloatBarrier
 \subsection{Summary of Findings}
 
-In most specifications, Chinese sentiment forecasts the US series, whereas US sentiment rarely forecasts the Chinese series. \Cref{fig:granger-tree-findings} summarizes all Granger causality specifications and their directional significance. These patterns suggest that sentiment time series constructed from US foreign policy discourse frequently track lagged features of the Chinese data. The natural reading is that Chinese political discourse tends to set sentiment trends while US discourse tends to follow them---a reading that \cref{sec:limitations} qualifies.
+In most specifications, Chinese sentiment forecasts the US series, whereas US sentiment rarely forecasts the Chinese series. \Cref{fig:granger-tree-findings} summarizes all Granger causality specifications and their directional significance. These patterns suggest that sentiment time series constructed from US foreign policy discourse frequently track lagged features of the Chinese data. This predictive asymmetry is consistent with Chinese political discourse tending to lead shifts in US discourse, but it does not establish a causal relationship---a distinction that \cref{sec:limitations} further develops.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{28_granger_tree_findings.pdf}
-  \caption[Bivariate Granger causality tree with summary of findings]{Bivariate Granger causality tree with summary of findings. Each cell reports which direction of the Granger test is significant at $p < 0.05$ (3 lags). Topic series use the full data aggregated by month, over all years and from 2015 onward (\cref{tab:granger-topics}); time-window series use forward-dating cuts at the start of each year.}
+  \caption[Bivariate Granger causality tree with summary of findings]{Bivariate Granger causality tree with summary of findings. The tree lays out every Granger causality specification in the paper. Each cell reports the direction of statistical significance ($p < 0.05$).}
   \label{fig:granger-tree-findings}
 \end{figure}
 
@@ -404,8 +392,7 @@ In most specifications, Chinese sentiment forecasts the US series, whereas US se
 \subsection{Time Series Noise Compromises Granger Causality Tests}
 
 In interpreting the US-as-response results, note that the US time series is much noisier than its Chinese counterpart.
-
-A ``signal-to-noise ratio'' for each series illustrates this. Consider the set-up in \cref{eq:avg}, where $\bar y_{c,t} = \theta_{c,t} + \bar\varepsilon_{c,t}$ (dropping the speaker or source effects term). Because $\theta_{c,t}$ is fixed within each period, the variance in sentiment across documents in $t$ is entirely noise. The pooled within-period variance of document sentiment therefore estimates the document-level noise variance, $\sigma_c^2$. The mean sentiment in period $t$ then has noise variance $\sigma_c^2/n_{c,t}$, where $n_{c,t}$ is the number of documents in $t$. Averaged over periods, the noise variance of $\bar y_{c,t}$ is therefore
+A ``signal-to-noise ratio'' for each series illustrates this. Consider the setup in \cref{eq:avg}, where $\bar y_{c,t} = \theta_{c,t} + \bar\varepsilon_{c,t}$ (dropping the speaker or source effects term). Because $\theta_{c,t}$ is fixed within each period, the variance in sentiment across documents in $t$ is entirely noise. The pooled within-period variance of document sentiment therefore estimates the document-level noise variance, $\sigma_c^2$. The mean sentiment in period $t$ then has noise variance $\sigma_c^2/n_{c,t}$, where $n_{c,t}$ is the number of documents in $t$. Averaged over periods, the noise variance of $\bar y_{c,t}$ is therefore
 \begin{align}
   \tau_c^2 \equiv \sigma_c^2 \cdot \mathbb E\!\left[1/n_{c,t}\right].
 \end{align}
@@ -414,14 +401,12 @@ Assuming that signal and noise are uncorrelated, we have $\mathrm{Var}(\bar y_{c
 \input{../../robustness/output/noise_snr.tex}
 
 This ratio is roughly a third as large for the US time series as for the Chinese one, in large part because the US dataset is sparser, and the signal-to-noise ratio rises with the number of documents per week, $n_{c,t}$.
-
 Assuming that latent signals persist over time, a noisier measure of the past signal is a weaker predictor of future signals. Thus, if the US and Chinese series are driven by the same underlying ``temperature'' (plausible given that both respond to the same world events), then $\bar{y}_{\mathrm{US},t-n}$ forecasts $\bar{y}_{\mathrm{US},t}$ only noisily, while the cleaner $\bar{y}_{\mathrm{CN},t-n}$ predicts it better. A US-as-response Granger test therefore finds a relatively large reduction in RSS from the restricted to the full model. In other words, when one series is much noisier than the other, a Granger test can find spurious significance with the noisier series as the response. Future work can test whether the asymmetry persists when the Chinese series is downsampled each week, or when state-space models are used to capture the latent signals.
 
 \subsection{Stance vs.\ Sentiment}
 \label{sec:stance}
 
 The hybrid classifier scores the sentiment of a document as a whole; a better approach would score the sentiment of a document produced by country $c$ with respect to country $c'$.
-
 Consider MFA spokesperson Wang Wenbin's answer to a reporter's question about the JCPOA on February 22, 2021:
 
 \begin{displayquote}
@@ -447,23 +432,21 @@ However, China's ``frontman'' role in setting new sentiment trends does not nece
 \subsubsection*{B. Discourse as Performance and Theater}
 
 Explanation \emph{A} implies that the Granger tests capture something meaningful about bilateral relations. This alternative explanation acknowledges factors that complicate that interpretation: foreign policy discourse can be detached from foreign policy practice because it serves not only reflective, communicative, or norm-setting functions but also performative ones.
-
 For instance, discourse can be theater for a country's general public. According to Sullivan and Wang, Hua Chunying's brand of fiery foreign policy discourse (prominent in MFA press conferences during the Trump years) is incentivized by ``cyber-nationalist'' pressures emanating from the bottom up \autocite{sullivan2023}. But discourse does not always correspond to actual practice. Poh and Li argue that the Xi administration's increasingly ambitious slogans, threats, and promises mask substantial continuity in foreign policy between Xi and his more restrained predecessors \autocite[95--97]{poh2017}.
 
 A policymaker's rhetoric can also perform for colleagues or superiors. An increasingly popular theory among China watchers holds that, faced with bureaucratic pressures, the MFA needed to deploy its most firebrand ``wolf warriors'' to the front lines of political discourse in order to avoid being shunted into irrelevance.
-
 According to Zhao and Gao, as well as Jing Sun, bureaucratic pressures are squeezing the MFA from all sides. For one, Xi is centralizing the decision-making pipeline by setting up Leading Small Groups (LSGs) with himself at the nexus, while sidelining the MFA. At the same time, other agencies like the Ministry of Commerce (MOFCOM), the National Development and Reform Commission (NDRC), and the People's Liberation Army have been encroaching upon the MFA's turf \autocites[420, 422]{sun2017}[47]{zhao2015}. To stay afloat, the agency has resorted to jingoistic outbursts on the international stage to showcase its loyalty and its ability to follow Xi's vision to the letter. As Peter Martin puts it in \emph{China's Civilian Army}, the virulent ``Wolf Warrior'' rhetoric stems from the diplomatic corps being ``unable to extricate themselves from the constraints of a secretive, paranoid political system which rewards unquestioning loyalty and ideological conviction'' \autocite[5]{martin2021}.
-
-This bureaucratic turf wars theory suggests that foreign policy discourse may not fully adhere to explanations \emph{A} and \emph{B}, and that analyses of it should factor in exogenous and domestic variables.
+This bureaucratic turf-war theory suggests that foreign policy discourse may not fully adhere to explanations \emph{A} and \emph{B}, and that analyses of it should factor in exogenous and domestic variables.
 
 % =====================================================================
-\section{Applications and Future Work}
+\section{Conclusion and Future Work}
 \label{sec:future}
+
+This paper pools official US and Chinese foreign policy discourse about one another from 2002 to 2021 and constructs time series from the documents' locally averaged hybrid sentiment scores. Granger causality tests reveal a persistent predictive asymmetry: lagged Chinese sentiment predicts US sentiment more consistently than lagged US sentiment predicts Chinese sentiment. However, Granger causality identifies predictive relationships rather than causal effects, and the greater noise in the US series may contribute to this asymmetry. The results therefore do not definitively establish that shifts in China's rhetorical tone cause similar shifts in US rhetoric. Nevertheless, the study offers correlational evidence that bilateral foreign policy rhetoric is interactive, as well as a methodological framework for tracking states' discourse about one another over extended periods.
 
 Interpreting political discourse through NLP and time-series analysis is useful because it provides a relatively cheap and interpretable proxy for the temperature of bilateral relations (under explanation \emph{A}). Quantifying the emotional valence of the two countries' foreign policy discourse yields a bilateral ``thermometer'' that takes readings at fine time intervals while also revealing long-run trends.
 
 Other scholars and institutions publish their own relationship monitors. Morning Consult, for example, regularly updates a US-China Relations Barometer, which measures US perceptions of China (and vice versa) through repeated polling of the public \autocite{morningconsult}. 
-
 However, gauging the temperature of US-China ties through surveys is slow and potentially expensive. Surveys also struggle to move from relatively accessible public opinion to the views of policymakers, which are often shrouded in secrecy. These problems compound when the inquiry spans two or more decades.
 
 I see two paths for future research branching from this initial ``proof of concept.'' The first is a larger, more comprehensive dataset that mines text from a wider range of foreign policy stakeholders, such as the Politburo, the State Council, and MOFCOM in China, the National Security Council along with State and Defense in the US, and even think tanks and leading academics in both countries.
@@ -471,7 +454,6 @@ I see two paths for future research branching from this initial ``proof of conce
 The second is more sophisticated text analysis. Sentiment classification, for example, can move beyond a single negative-to-positive spectrum. We could also code emotional frames such as anger, surprise, or hope, or more complex themes such as persuasion, threat perception, or ambivalence. It is also useful to classify \emph{stances} (i.e.\ affirmation or negation of a particular political issue or entity), as discussed in \cref{sec:stance}. These enhanced classifiers could draw on transformer-based language models, from fine-tuned BERT classifiers to large language models.
 
 In \emph{Perception and Misperception}, Robert Jervis traces the security dilemma to the difficulty two states have in understanding each other's perceptions \autocite[xv]{jervis2017}. In this sense, the ``original sin'' spoiling US-China rapport is a psychology of distrust and suspicion that thrives amid uncertainty. Andrew Scobell, applying Jervis to US-China relations, argues that both states are domestically preoccupied, suffer from ``chronic empathy deficiency,'' and are growing alarmed by elevated threat perceptions as the power gap between them shrinks \autocite[664]{scobell2020}.
-
 A data-driven relationship monitor could reduce perceptual uncertainties by drawing on large volumes of text in which the US and Chinese governments discuss each other. Synthesizing many accessible but imperfect data points makes it possible to \emph{estimate} the latent perceptions underlying the US-China standoff.
 
 % =====================================================================
