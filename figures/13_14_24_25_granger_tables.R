@@ -125,9 +125,9 @@ stopifnot(identical(tab13$start, tab14$start), identical(tab24$topic, tab25$topi
 WEEK_NOTE <- paste(
   "``US as response'' tests whether lagged Chinese sentiment improves the prediction of US sentiment beyond lagged US sentiment,",
   "and ``China as response'' tests the reverse.", BOLD_NOTE,
-  "Weeks are seven-day bins counted from 1 January 2000, and a week is included only when both series have at least one document.")
+  "Weeks are seven-day bins starting on January 1, 2000. All weeks without any documents in either series are excluded from this analysis.")
 time_methods <- c("Full data" = unique(tab14$method), "MFA / Presidential" = unique(tab13$method))
-TIME_METHOD_NOTE <- if (all(time_methods == "levels")) "Every weekly series is stationary, so all tests are in levels." else
+TIME_METHOD_NOTE <- if (all(time_methods == "levels")) "The tests use weekly series without any transformations because these series pass the ADF test for stationarity." else
   paste0("Tests: ", paste(names(time_methods), tolower(GRANGER_METHODS[time_methods]), sep = ", ", collapse = "; "), ".")
 make_table("13_14_granger_time.tex",
            "Granger causality between US and Chinese sentiment, by start date",
